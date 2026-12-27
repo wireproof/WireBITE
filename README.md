@@ -20,9 +20,11 @@ The thermometer shows the **target**. The play tile shows the **temperature repo
 
 ## Two screens, one remote
 
-| Cover portrait | Inside portrait | Inside with live activity |
+| Cover portrait | Inside portrait | Settings |
 | :---: | :---: | :---: |
-| ![Compact cover controls](Screenshots/cover-portrait.jpg) | ![Expanded portrait controls](Screenshots/inside-portrait.jpg) | ![Portrait with system activity visible](Screenshots/inside-compact.jpg) |
+| ![Compact cover controls](Screenshots/cover-portrait.jpg) | ![Expanded portrait controls](Screenshots/inside-portrait.jpg) | ![Temperature units, battery level and lunchbox status](Screenshots/settings.jpg) |
+
+Open **Settings** to switch between °F and °C, sync the lunchbox display, and check the latest battery and heater readings.
 
 Rotate the cover display to put power and battery on the left, temperature controls in the middle, and playback and delay on the right.
 
