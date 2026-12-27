@@ -1,0 +1,553 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00272400BCEACD992F87B801 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2CA2ED20569AB6B8065B9B1 /* Status.swift */; };
+		0F865E7332638C0C041424A4 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEA3BD9379C03DC71521449A /* Dashboard.swift */; };
+		3826C805033497379846C697 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6F9BD1074E3392A49B497FB3 /* Assets.xcassets */; };
+		383D4E015815783B43E36881 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2C02DDE0C81A0BC829F1826 /* Controls.swift */; };
+		5F300E4ADFF7FC377EF4A989 /* WireBITEWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6CB488653BA0074972E71A35 /* WireBITEWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A63CF9661E75EAAF897D5887 /* WireBITEApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5BBA484B48CE48D48CD37C3 /* WireBITEApp.swift */; };
+		A9861AE50379FA9B54979397 /* Watch.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D5A26C75B07892521EFC6C /* Watch.swift */; };
+		BD8AE7FFF69B42B6FCE22B73 /* LunchboxIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD852C3719E7F383EF3B16B7 /* LunchboxIdentity.swift */; };
+		D09ED066EE805A04B5C89667 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 055CE2D1F5036BA73BF0CB79 /* Assets.xcassets */; };
+		D107E76FAD6FF1E861F481BF /* WireBITEWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 44437056AD63A0805A14F899 /* WireBITEWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FE8594645D97FFD2E141946E /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7BD5F6547D54D2AF9F7AD96 /* Remote.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4BD37CAD4EFB4D8A1DE256AB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44443A65AC833D33E8EA6E43 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2ACFD20419F1EE4F8141A76B;
+			remoteInfo = WireBITEWidget;
+		};
+		EFE1A13592819520434A893B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44443A65AC833D33E8EA6E43 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 599A258498A7FC361FA1C666;
+			remoteInfo = WireBITEWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		020B8A6E9B1328BEA49624A3 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				D107E76FAD6FF1E861F481BF /* WireBITEWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB2989DE929E3F61914E1AB0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5F300E4ADFF7FC377EF4A989 /* WireBITEWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		055CE2D1F5036BA73BF0CB79 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		44437056AD63A0805A14F899 /* WireBITEWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WireBITEWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6CB488653BA0074972E71A35 /* WireBITEWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = WireBITEWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F9BD1074E3392A49B497FB3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AEA3BD9379C03DC71521449A /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		B5BBA484B48CE48D48CD37C3 /* WireBITEApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireBITEApp.swift; sourceTree = "<group>"; };
+		BD852C3719E7F383EF3B16B7 /* LunchboxIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LunchboxIdentity.swift; sourceTree = "<group>"; };
+		C5DAF15CB60C1306A1896C9C /* WireBITE.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WireBITE.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1D5A26C75B07892521EFC6C /* Watch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Watch.swift; sourceTree = "<group>"; };
+		D2CA2ED20569AB6B8065B9B1 /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
+		F2C02DDE0C81A0BC829F1826 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		F7BD5F6547D54D2AF9F7AD96 /* Remote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Remote.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		21BEE7FBD2AE5891D19BFA46 = {
+			isa = PBXGroup;
+			children = (
+				22CD24EEAD8E9B25A0C9836C /* Watch */,
+				286E3B6D756AA7EE3930CD1B /* Widget */,
+				A96BDD2FEDC13D463B9E6EED /* WireBITE */,
+				25E60A8E4C9CB06EB2F7FD98 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		22CD24EEAD8E9B25A0C9836C /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				6F9BD1074E3392A49B497FB3 /* Assets.xcassets */,
+				D1D5A26C75B07892521EFC6C /* Watch.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		25E60A8E4C9CB06EB2F7FD98 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C5DAF15CB60C1306A1896C9C /* WireBITE.app */,
+				44437056AD63A0805A14F899 /* WireBITEWatch.app */,
+				6CB488653BA0074972E71A35 /* WireBITEWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		286E3B6D756AA7EE3930CD1B /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				F7BD5F6547D54D2AF9F7AD96 /* Remote.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		A96BDD2FEDC13D463B9E6EED /* WireBITE */ = {
+			isa = PBXGroup;
+			children = (
+				055CE2D1F5036BA73BF0CB79 /* Assets.xcassets */,
+				F2C02DDE0C81A0BC829F1826 /* Controls.swift */,
+				AEA3BD9379C03DC71521449A /* Dashboard.swift */,
+				BD852C3719E7F383EF3B16B7 /* LunchboxIdentity.swift */,
+				D2CA2ED20569AB6B8065B9B1 /* Status.swift */,
+				B5BBA484B48CE48D48CD37C3 /* WireBITEApp.swift */,
+			);
+			path = WireBITE;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2ACFD20419F1EE4F8141A76B /* WireBITEWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1848ECC5E61BAFAFEFAF7427 /* Build configuration list for PBXNativeTarget "WireBITEWidget" */;
+			buildPhases = (
+				73767F3DF3FCDCEFD83BEF8A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WireBITEWidget;
+			packageProductDependencies = (
+			);
+			productName = WireBITEWidget;
+			productReference = 6CB488653BA0074972E71A35 /* WireBITEWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		599A258498A7FC361FA1C666 /* WireBITEWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7B7650827D310AC6A109ED1 /* Build configuration list for PBXNativeTarget "WireBITEWatch" */;
+			buildPhases = (
+				81BCA251347BADC5AC4A3910 /* Sources */,
+				84AAB095727B3FC765A10453 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WireBITEWatch;
+			packageProductDependencies = (
+			);
+			productName = WireBITEWatch;
+			productReference = 44437056AD63A0805A14F899 /* WireBITEWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		691D99452B75F08BC79F2A65 /* WireBITE */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB6695DD184CBAA7E0C3CEE7 /* Build configuration list for PBXNativeTarget "WireBITE" */;
+			buildPhases = (
+				FE7A929CAA4B58A097E856A5 /* Sources */,
+				16BC444CC932BCD4554D1BAF /* Resources */,
+				FB2989DE929E3F61914E1AB0 /* Embed Foundation Extensions */,
+				020B8A6E9B1328BEA49624A3 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6F4C53F7F373CBCE76BF43A0 /* PBXTargetDependency */,
+				ECC90567667950280AFDC397 /* PBXTargetDependency */,
+			);
+			name = WireBITE;
+			packageProductDependencies = (
+			);
+			productName = WireBITE;
+			productReference = C5DAF15CB60C1306A1896C9C /* WireBITE.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		44443A65AC833D33E8EA6E43 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2ACFD20419F1EE4F8141A76B = {
+
+					};
+					599A258498A7FC361FA1C666 = {
+
+					};
+					691D99452B75F08BC79F2A65 = {
+
+					};
+				};
+			};
+			buildConfigurationList = 8264D7221B3F62250B054120 /* Build configuration list for PBXProject "WireBITE" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 21BEE7FBD2AE5891D19BFA46;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 25E60A8E4C9CB06EB2F7FD98 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				691D99452B75F08BC79F2A65 /* WireBITE */,
+				2ACFD20419F1EE4F8141A76B /* WireBITEWidget */,
+				599A258498A7FC361FA1C666 /* WireBITEWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		16BC444CC932BCD4554D1BAF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D09ED066EE805A04B5C89667 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		84AAB095727B3FC765A10453 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3826C805033497379846C697 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		73767F3DF3FCDCEFD83BEF8A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE8594645D97FFD2E141946E /* Remote.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81BCA251347BADC5AC4A3910 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9861AE50379FA9B54979397 /* Watch.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE7A929CAA4B58A097E856A5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				383D4E015815783B43E36881 /* Controls.swift in Sources */,
+				0F865E7332638C0C041424A4 /* Dashboard.swift in Sources */,
+				BD8AE7FFF69B42B6FCE22B73 /* LunchboxIdentity.swift in Sources */,
+				00272400BCEACD992F87B801 /* Status.swift in Sources */,
+				A63CF9661E75EAAF897D5887 /* WireBITEApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6F4C53F7F373CBCE76BF43A0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2ACFD20419F1EE4F8141A76B /* WireBITEWidget */;
+			targetProxy = 4BD37CAD4EFB4D8A1DE256AB /* PBXContainerItemProxy */;
+		};
+		ECC90567667950280AFDC397 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 599A258498A7FC361FA1C666 /* WireBITEWatch */;
+			targetProxy = EFE1A13592819520434A893B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		04EFF76E477641679B405D10 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Phone.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wireproof.wirebite;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1174D36757273A3B6FEDC775 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Phone.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wireproof.wirebite;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		161B105E34C1A91F336061BE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Widget.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wireproof.wirebite.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7BE95CFD2D7CCFE54BEA2A48 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 22;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 0.3.17;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AD9569BAC3DE84255C0A2066 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 22;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 0.3.17;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BA72CE6DD53181B237512B0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Watch.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wireproof.wirebite.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		C3D7F1B967F261EEC8157694 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Widget.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wireproof.wirebite.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F01CFA1558E40E8B5363FFBC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Watch.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wireproof.wirebite.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1848ECC5E61BAFAFEFAF7427 /* Build configuration list for PBXNativeTarget "WireBITEWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				161B105E34C1A91F336061BE /* Debug */,
+				C3D7F1B967F261EEC8157694 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8264D7221B3F62250B054120 /* Build configuration list for PBXProject "WireBITE" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7BE95CFD2D7CCFE54BEA2A48 /* Debug */,
+				AD9569BAC3DE84255C0A2066 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CB6695DD184CBAA7E0C3CEE7 /* Build configuration list for PBXNativeTarget "WireBITE" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04EFF76E477641679B405D10 /* Debug */,
+				1174D36757273A3B6FEDC775 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E7B7650827D310AC6A109ED1 /* Build configuration list for PBXNativeTarget "WireBITEWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA72CE6DD53181B237512B0D /* Debug */,
+				F01CFA1558E40E8B5363FFBC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 44443A65AC833D33E8EA6E43 /* Project object */;
+}
