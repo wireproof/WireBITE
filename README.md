@@ -30,9 +30,11 @@ Rotate the cover display to put power and battery on the left, temperature contr
 
 ## Get connected
 
-1. Open `WireBITE.xcodeproj` in Xcode with the iOS 27.1 or newer SDK. Select your signing team and unique bundle identifiers for the app, widget, and Watch companion. Keep the companion identifiers in sync.
-2. **Configure your own SDFH04 before using controls.** The public source leaves `deviceID` empty in [LunchboxIdentity.swift](WireBITE/LunchboxIdentity.swift). Enter your unit’s six manufacturer-data suffix bytes as a Swift byte array after verifying they match the six bytes immediately before the final zero in its 26-byte HS3 status response. Leave this empty if you cannot verify the match.
-3. Build for an iPhone running iOS 17 or later. Power on the lunchbox, tap **Connect**, and choose your device while its Bluetooth indicator blinks. WireBITE remembers the last verified lunchbox.
-4. The optional Watch companion requires watchOS 10 or later and communicates through the iPhone. Widget shortcuts open the phone app for review.
+1. [Download the unsigned IPA](https://github.com/wireproof/WireBITE/releases/latest) and sign the app and embedded targets, or build the Xcode project with your own signing team and matching bundle identifiers.
+2. Power on your SDFH04 and select **Connect**. Choose your own SK-LunchBox-02. If several identical devices are nearby, isolate yours before continuing.
+3. Choose **Verify and connect**. WireBITE compares the Bluetooth advertisement with the device’s status packet and remembers the match locally. No source edits are required. A missing match keeps heating controls unavailable. This compatibility check is not secure pairing.
+4. Review the target and delay before confirming Start. MAX starts immediately after confirmation. Stay nearby and check the physical panel. If a command is unconfirmed, use the physical controls.
+
+The optional Watch companion requires watchOS 10 or later and communicates through the iPhone. Widget shortcuts open the phone app for review.
 
 **Compatibility** · Developed with an SDFH04 advertising as `SK-LunchBox-02`. A matching device name alone does not establish compatibility. The reported sensor temperature is not a food thermometer reading.

@@ -105,11 +105,11 @@ enum SDFH04Action {
 }
 
 extension BoxStatus {
-    func canPreferFahrenheit(_ snapshot: Data) -> Bool {
+    func canPreferFahrenheit(_ snapshot: Data,id:Data?) -> Bool {
         ntcDiagnosticOnly && powered == true && startFlag == false && fast == false &&
         delay == "00:00" && panelFahrenheit == false && snapshot.count == 26 &&
         snapshot.starts(with:"HS31000".utf8) &&
-        snapshot.dropFirst(19).elementsEqual(LunchboxIdentity.deviceID + [0])
+        LunchboxIdentity.matches(snapshot,id:id)
     }
 }
 

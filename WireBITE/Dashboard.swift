@@ -9,6 +9,8 @@ struct WireBITEApp: App {
     @State private var minutes = 0
     @AppStorage("preferHardwareF") private var preferHardwareF = true
     @AppStorage("lastLunchbox") private var saved = ""
+    @State private var enrollment: Candidate?
+    @State private var enrollmentID: Data?
     @State private var choice: UUID?
     private let lime = Color(red:0.63,green:0.94,blue:0.24)
     private var box: BoxStatus { finder.box }
@@ -347,6 +349,12 @@ struct WireBITEApp: App {
                     }
                 }.padding()
             }.background(Color(red:0.025,green:0.035,blue:0.031))
+            .alert(item:$enrollment) { item in
+                Alert(title:Text("Enable controls for this SDFH04?"),
+                      message:Text("Confirm this is your SK-LunchBox-02 (ID " + String(item.id.uuidString.prefix(8)) + "). Connect only if you can identify the unit. Heating requires a separate confirmation."),
+                      primaryButton:.default(Text("Verify and connect")) { finder.connect(item,confirmed:enrollmentID) },
+                      secondaryButton:.cancel())
+            }
             .navigationTitle(pane).navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Done") { presenting = false } }
         }.tint(lime).preferredColorScheme(.dark)
@@ -382,7 +390,16 @@ struct WireBITEApp: App {
                     HStack {
                         Text(saved == item.id.uuidString ? "Last connected" : "Selected").font(.subheadline).foregroundStyle(.secondary)
                         Spacer()
-                        Button("Connect") { finder.connect(item) }.wireButton(lime)
+                        if item.identity.name == "SK-LunchBox-02" && finder.advertised[item.id] == nil {
+                            Text("Waiting for device ID").font(.caption)
+                        } else {
+                        Button("Connect") {
+                            if let bytes = finder.advertised[item.id], !finder.approved(item.id) {
+                                enrollmentID = bytes
+                                enrollment = item
+                            } else { finder.connect(item) }
+                        }.wireButton(lime)
+                        }
                     }
                 }
             }.panel().overlay(RoundedRectangle(cornerRadius:16).stroke(picked ? lime.opacity(0.6) : .clear))

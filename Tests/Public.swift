@@ -1,0 +1,13 @@
+let unit = Data([1,2,3,4,5,6])
+let adv = Data("SH310000610000031014".utf8) + unit
+let packet = Data("HS31000069000008502".utf8) + unit + Data([0])
+precondition(LunchboxIdentity.advertisedID(adv) == unit)
+precondition(LunchboxIdentity.advertisedID(adv.dropLast()) == nil)
+precondition(LunchboxIdentity.matches(packet,id:unit))
+precondition(!LunchboxIdentity.matches(packet,id:nil))
+precondition(!LunchboxIdentity.matches(packet,id:Data(unit.reversed())))
+precondition(!LunchboxIdentity.matches(packet.dropLast(),id:unit))
+var boxTest = BoxStatus(ntcDiagnosticOnly:true)
+boxTest.receive(packet)
+precondition(boxTest.action("start") != nil && boxTest.action("max") != nil)
+print("Public binding and heating checks passed")
