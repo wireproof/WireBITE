@@ -88,10 +88,9 @@ extension LunchboxFinder: WCSessionDelegate {
         }
     }
     func snapshot(_ data:Data) {
-        guard let id = sessionDeviceID, let peer = link?.identifier, LunchboxIdentity.matches(data,id:id) else {
+        guard data.count == 26, data.dropFirst(19).elementsEqual([214,3,191,79,188,75,0]) else {
             verified = false; if inquiry != nil { fail("Unexpected device response") }; return
         }
-        if !approved(peer) { UserDefaults.standard.set(id,forKey:"approved."+peer.uuidString) }
         statusQuiet = false; verified = true; snapshotTime = Date()
         if let action = pending, checking {
             pending = nil; canRefresh = true

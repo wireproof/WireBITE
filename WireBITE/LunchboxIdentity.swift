@@ -2,17 +2,6 @@ import Foundation
 
 /// Discovery hints only. Names cannot establish protocol compatibility.
 struct LunchboxIdentity {
-    static func advertisedID(_ bytes: Data) -> Data? {
-        guard bytes.count == 26, (bytes.starts(with: "SH".utf8) || bytes.starts(with: "HS".utf8)),
-              bytes.dropFirst(2).dropLast(6).allSatisfy({ (48...57).contains($0) }) else { return nil }
-        let id = Data(bytes.suffix(6))
-        return Set(id).count > 1 ? id : nil
-    }
-    static func matches(_ packet: Data, id: Data?) -> Bool {
-        guard let id, id.count == 6, packet.count == 26, packet.starts(with:"HS3".utf8),
-              packet.last == 0 else { return false }
-        return packet.dropFirst(19).dropLast().elementsEqual(id)
-    }
     enum Family: String {
         case syncker = "Syncker · SK-LunchBox"
         case possible = "Possible lunchbox · compatibility unknown"

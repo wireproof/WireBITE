@@ -9,8 +9,6 @@ struct WireBITEApp: App {
     @State private var minutes = 0
     @AppStorage("preferHardwareF") private var preferHardwareF = true
     @AppStorage("lastLunchbox") private var saved = ""
-    @State private var enrollment: Candidate?
-    @State private var enrollmentID: Data?
     @State private var choice: UUID?
     private let lime = Color(red:0.63,green:0.94,blue:0.24)
     private var box: BoxStatus { finder.box }
@@ -78,7 +76,9 @@ struct WireBITEApp: App {
                             Text(finder.outcome).font(.footnote).lineLimit(2).minimumScaleFactor(0.8).foregroundStyle(finder.blocked ? Color.orange : muted)
                         }
                 }
-                .padding(.horizontal,expanded || landscape ? 20 : 12).padding(.vertical,short ? 4 : 12)
+                .padding(.horizontal,expanded || landscape ? 20 : 12) 
+                .padding(.top,short ? 4 : (expanded || landscape ? 12 : 18))
+                .padding(.bottom,short ? 4 : (expanded || landscape ? 12 : 4))
                 .frame(maxWidth:.infinity,maxHeight:.infinity)
                 .background(Color(red:0.025,green:0.035,blue:0.031).ignoresSafeArea())
                 .ignoresSafeArea(.container,edges:landscape ? .horizontal : [])
@@ -148,7 +148,8 @@ struct WireBITEApp: App {
     private func open(_ page:String) {
         command = ""; pane = page; presenting = true
     }
-    private var heaterControl:some View {
+    private var heaterControl:some View { heaterPill(compact:false) }
+    private func heaterPill(compact:Bool) -> some View {
         TimelineView(.periodic(from:.now,by:5)) { tick in
             let fresh = ready && (!finder.statusQuiet || box.powered == false) && tick.date.timeIntervalSince(finder.snapshotTime) < 45
             let label = !fresh || finder.blocked ? "—" : box.heaterLabel
@@ -161,12 +162,12 @@ struct WireBITEApp: App {
                     Rectangle().fill(.white.opacity(0.4)).frame(width:1,height:14)
                     Image(systemName:"flame.fill")
                         .foregroundStyle(label == "On" ? Color.yellow : .white.opacity(0.65))
-                    Text(label).frame(width:40)
+                    Text(label).frame(width:compact ? 34 : 40)
 
                 }
                 .font(.system(size:14,weight:.bold)).foregroundStyle(.white)
                 .lineLimit(1).minimumScaleFactor(0.75)
-                .frame(width:116,height:32)
+                .frame(width:compact ? 96 : 116,height:32)
                 .background(Color(red:0.76,green:0.12,blue:0.16),in:Capsule())
                 .frame(minHeight:44).contentShape(Rectangle())
             }.buttonStyle(.plain).disabled(!ready)
@@ -176,11 +177,11 @@ struct WireBITEApp: App {
     private func header(compact:Bool) -> some View {
         HStack(spacing:compact ? 4 : 12) {
             if compact {
-                Image("HeaderIcon").resizable().frame(width:32,height:32)
+                Image("HeaderIcon").resizable().frame(width:40,height:40)
                     .clipShape(RoundedRectangle(cornerRadius:8)).accessibilityHidden(true)
-                Text("WIREBITE").font(.system(size:18,weight:.black)).lineLimit(1)
-                    .minimumScaleFactor(0.65).frame(maxWidth:.infinity,alignment:.leading)
-                heaterControl.fixedSize()
+                Text("WIREBITE").font(.system(size:24,weight:.black)).lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                heaterPill(compact:true).fixedSize().frame(minWidth:96,maxWidth:.infinity)
             } else {
                 brand
                 Spacer()
@@ -188,7 +189,7 @@ struct WireBITEApp: App {
             bluetoothButton
             gear.font(.system(size:21)).frame(width:44,height:44)
                 .background(.white.opacity(0.12),in:Circle())
-        }.frame(height:44).overlay { if !compact { heaterControl } }
+        }.frame(height:compact ? 50 : 44).overlay { if !compact { heaterControl } }
     }
     private var brand:some View {
         HStack(spacing:6) {
@@ -349,12 +350,6 @@ struct WireBITEApp: App {
                     }
                 }.padding()
             }.background(Color(red:0.025,green:0.035,blue:0.031))
-            .alert(item:$enrollment) { item in
-                Alert(title:Text("Enable controls for this SDFH04?"),
-                      message:Text("Confirm this is your SK-LunchBox-02 (ID " + String(item.id.uuidString.prefix(8)) + "). Connect only if you can identify the unit. Heating requires a separate confirmation."),
-                      primaryButton:.default(Text("Verify and connect")) { finder.connect(item,confirmed:enrollmentID) },
-                      secondaryButton:.cancel())
-            }
             .navigationTitle(pane).navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Done") { presenting = false } }
         }.tint(lime).preferredColorScheme(.dark)
@@ -390,16 +385,7 @@ struct WireBITEApp: App {
                     HStack {
                         Text(saved == item.id.uuidString ? "Last connected" : "Selected").font(.subheadline).foregroundStyle(.secondary)
                         Spacer()
-                        if item.identity.name == "SK-LunchBox-02" && finder.advertised[item.id] == nil {
-                            Text("Waiting for device ID").font(.caption)
-                        } else {
-                        Button("Connect") {
-                            if let bytes = finder.advertised[item.id], !finder.approved(item.id) {
-                                enrollmentID = bytes
-                                enrollment = item
-                            } else { finder.connect(item) }
-                        }.wireButton(lime)
-                        }
+                        Button("Connect") { finder.connect(item) }.wireButton(lime)
                     }
                 }
             }.panel().overlay(RoundedRectangle(cornerRadius:16).stroke(picked ? lime.opacity(0.6) : .clear))

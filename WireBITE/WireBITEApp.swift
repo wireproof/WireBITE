@@ -32,12 +32,6 @@ final class LunchboxFinder: NSObject, ObservableObject, CBCentralManagerDelegate
     @Published var inquiryStatus = ""
     @Published var canRefresh = false
     var known = Set<UUID>()
-    var advertised = [UUID:Data]()
-    var sessionDeviceID: Data?
-    func approved(_ id:UUID) -> Bool {
-        guard let bytes = advertised[id] else { return false }
-        return UserDefaults.standard.data(forKey:"approved."+id.uuidString) == bytes
-    }
     var inquiry: CBCharacteristic?
     var checkUnit = false
     var verifyingUnit = false
@@ -67,13 +61,8 @@ final class LunchboxFinder: NSObject, ObservableObject, CBCentralManagerDelegate
     private let service = CBUUID(string:"18F0")
     private let channel = CBUUID(string:"2AF0")
 
-    func connect(_ candidate: Candidate, confirmed: Data? = nil) {
+    func connect(_ candidate: Candidate) {
         guard link == nil, let p = nearby[candidate.id], radio?.state == .poweredOn else { return }
-        if let confirmed {
-            guard confirmed == advertised[candidate.id] else { return }
-            known.insert(candidate.id)
-        }
-        sessionDeviceID = known.contains(candidate.id) ? advertised[candidate.id] : nil
         stop()
         box = BoxStatus(ntcDiagnosticOnly: known.contains(p.identifier))
         blocked = false
@@ -153,10 +142,6 @@ final class LunchboxFinder: NSObject, ObservableObject, CBCentralManagerDelegate
         let event = SignalEvent.classify(data,matched:box.ntcDiagnosticOnly)
         if event == .failure { fail("Lunchbox error · check Bluetooth messages") } else { flash(event) }
         let previous = box.last
-        if sessionDeviceID != nil, data.starts(with:"HS3".utf8),
-           !LunchboxIdentity.matches(data,id:sessionDeviceID) {
-            disconnect("Lunchbox identity mismatch"); return
-        }
         box.receive(data)
         if data.starts(with:"HS3".utf8), box.last != previous { snapshot(data) }
         guard let token = requested, data.starts(with:"HS3".utf8), box.last != previous else { return }
@@ -168,7 +153,7 @@ final class LunchboxFinder: NSObject, ObservableObject, CBCentralManagerDelegate
         inquiryStatus = "Status refreshed"
         let enabled = checkUnit
         checkUnit = false
-        guard enabled, !blocked, known.contains(p.identifier), box.canPreferFahrenheit(data,id:sessionDeviceID),
+        guard enabled, !blocked, known.contains(p.identifier), box.canPreferFahrenheit(data),
               UIApplication.shared.applicationState == .active, let q = inquiry, p.state == .connected else { return }
         verifyingUnit = true
         inquiryStatus = "°F unconfirmed"
@@ -199,7 +184,7 @@ final class LunchboxFinder: NSObject, ObservableObject, CBCentralManagerDelegate
 
     func start() {
         guard !active, link == nil else { return }
-        known.removeAll(); advertised.removeAll()
+        known.removeAll()
         nearby.removeAll()
         results.removeAll()
         active = true
@@ -241,10 +226,8 @@ final class LunchboxFinder: NSObject, ObservableObject, CBCentralManagerDelegate
             cached: peripheral.name) else { return }
         if identity.name == "SK-LunchBox-02",
            let manufacturer = advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data,
-           let bytes = LunchboxIdentity.advertisedID(manufacturer) {
-            advertised[peripheral.identifier] = bytes
-            if approved(peripheral.identifier) { known.insert(peripheral.identifier) }
-            else { known.remove(peripheral.identifier) }
+           manufacturer.suffix(6).elementsEqual([0xD6,0x03,0xBF,0x4F,0xBC,0x4B]) {
+            known.insert(peripheral.identifier)
         }
         nearby[peripheral.identifier] = peripheral
         let ids = advertisementData[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID] ?? []
